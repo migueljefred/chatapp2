@@ -1,0 +1,557 @@
+/* =============================================
+   CSS Variables — change colours here easily
+   ============================================= */
+:root {
+    --bg:          #0e0e12;
+    --surface:     #18181f;
+    --surface2:    #22222c;
+    --border:      #2e2e3a;
+    --accent:      #00d4aa;
+    --accent2:     #7c6af7;
+    --text:        #e8e8f0;
+    --text-muted:  #7a7a90;
+    --danger:      #f05b5b;
+    --radius:      14px;
+    --sidebar-w:   220px;
+}
+
+/* =============================================
+   Reset & Base
+   ============================================= */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+a { text-decoration: none; }
+
+/* =============================================
+   Auth Pages (Login & Register)
+   ============================================= */
+.auth-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(0,212,170,.08)  0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(124,106,247,.08) 0%, transparent 60%);
+}
+
+.auth-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 48px 44px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.5);
+}
+
+.auth-logo {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.auth-logo .app-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.auth-logo p {
+    color: var(--text-muted);
+    font-size: .9rem;
+    margin-top: 6px;
+}
+
+.auth-card h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    margin-bottom: 24px;
+}
+
+/* =============================================
+   Forms
+   ============================================= */
+.form-group { margin-bottom: 18px; }
+
+.form-group label {
+    display: block;
+    font-size: .8rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .95rem;
+    outline: none;
+    transition: border-color .2s;
+}
+
+.form-group input:focus,
+.form-group textarea:focus { border-color: var(--accent); }
+
+.form-group textarea { resize: vertical; min-height: 90px; }
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #0a0a0e;
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: .95rem;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: opacity .2s, transform .1s;
+}
+
+.btn:hover { opacity: .88; transform: translateY(-1px); }
+.btn-full  { width: 100%; text-align: center; }
+
+/* Alerts */
+.alert {
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: .88rem;
+}
+
+.alert-error   { background: rgba(240,91,91,.12);  border: 1px solid rgba(240,91,91,.3);  color: var(--danger); }
+.alert-success { background: rgba(0,212,170,.12);  border: 1px solid rgba(0,212,170,.3);  color: var(--accent); }
+
+.auth-link {
+    text-align: center;
+    margin-top: 22px;
+    font-size: .9rem;
+    color: var(--text-muted);
+}
+
+.auth-link a { color: var(--accent); }
+
+/* =============================================
+   App Layout (Sidebar + Content)
+   ============================================= */
+.app-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: var(--sidebar-w);
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 16px;
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 8px 28px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+}
+
+.logo-text {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    color: var(--accent);
+}
+
+.nav-links { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    color: var(--text-muted);
+    font-size: .92rem;
+    font-weight: 500;
+    transition: background .2s, color .2s;
+    position: relative;
+}
+
+.nav-item:hover        { background: var(--surface2); color: var(--text); }
+.nav-item.active       { background: rgba(0,212,170,.12); color: var(--accent); }
+
+.badge {
+    position: absolute;
+    right: 12px;
+    background: var(--danger);
+    color: #fff;
+    font-size: .68rem;
+    font-weight: 700;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+}
+
+.sidebar-bottom {
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.logout-btn { color: var(--danger) !important; }
+.logout-btn:hover { background: rgba(240,91,91,.1) !important; }
+
+.main-content {
+    margin-left: var(--sidebar-w);
+    flex: 1;
+    padding: 36px 40px;
+}
+
+/* =============================================
+   Page Headers
+   ============================================= */
+.page-header { margin-bottom: 28px; }
+
+.page-header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.7rem;
+    font-weight: 700;
+}
+
+.page-header p { color: var(--text-muted); margin-top: 4px; font-size: .9rem; }
+
+/* =============================================
+   Avatar Component
+   ============================================= */
+.avatar-wrap { position: relative; flex-shrink: 0; }
+
+.avatar {
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 2px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    font-weight: 600;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.avatar.sm { width: 36px; height: 36px; font-size: .85rem; }
+
+.status-dot {
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    border: 2px solid var(--surface);
+    position: absolute;
+    bottom: 1px; right: 1px;
+}
+
+.status-dot.online  { background: var(--accent); }
+.status-dot.offline { background: var(--text-muted); }
+
+/* =============================================
+   Chat List
+   ============================================= */
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 16px;
+    margin-bottom: 18px;
+}
+
+.search-bar input {
+    flex: 1;
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .95rem;
+}
+
+.search-bar input::placeholder { color: var(--text-muted); }
+
+.chat-list { display: flex; flex-direction: column; gap: 6px; }
+
+.chat-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    transition: background .2s, transform .2s;
+}
+
+.chat-item:hover { background: var(--surface2); transform: translateX(3px); }
+
+.chat-item.has-unread { border-left: 3px solid var(--accent); }
+
+.chat-info       { flex: 1; min-width: 0; }
+.chat-info .name { font-weight: 600; font-size: .95rem; }
+
+.chat-info .preview {
+    color: var(--text-muted);
+    font-size: .82rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+}
+
+.chat-meta { text-align: right; flex-shrink: 0; }
+.chat-meta .time { font-size: .75rem; color: var(--text-muted); }
+
+.unread-count {
+    background: var(--accent);
+    color: #0a0a0e;
+    font-size: .7rem;
+    font-weight: 700;
+    border-radius: 50%;
+    width: 20px; height: 20px;
+    display: flex; align-items: center; justify-content: center;
+    margin-top: 5px;
+    margin-left: auto;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+}
+
+.empty-state .big-icon { font-size: 3rem; display: block; margin-bottom: 14px; }
+
+/* =============================================
+   Chat Screen
+   ============================================= */
+.chat-screen {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 72px);   /* full height minus the top padding */
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+
+.chat-top-bar {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 20px;
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+}
+
+.back-btn {
+    color: var(--text-muted);
+    font-size: 1.3rem;
+    line-height: 1;
+    transition: color .2s;
+}
+
+.back-btn:hover { color: var(--accent); }
+
+.chat-top-bar .user-name   { font-weight: 600; font-size: 1rem; }
+.chat-top-bar .user-status { font-size: .78rem; color: var(--text-muted); }
+.chat-top-bar .user-status.online { color: var(--accent); }
+
+.refresh-note {
+    margin-left: auto;
+    font-size: .72rem;
+    color: var(--text-muted);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4px 10px;
+}
+
+/* Messages area */
+.messages-area {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.messages-area::-webkit-scrollbar { width: 5px; }
+.messages-area::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+
+.msg-row       { display: flex; flex-direction: column; max-width: 65%; }
+.msg-row.sent  { align-self: flex-end;  align-items: flex-end; }
+.msg-row.recv  { align-self: flex-start; align-items: flex-start; }
+
+.bubble {
+    padding: 11px 16px;
+    border-radius: 16px;
+    font-size: .92rem;
+    line-height: 1.5;
+    word-break: break-word;
+}
+
+.sent .bubble {
+    background: var(--accent);
+    color: #0a0a0e;
+    border-bottom-right-radius: 4px;
+}
+
+.recv .bubble {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-bottom-left-radius: 4px;
+}
+
+.msg-time {
+    font-size: .7rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    padding: 0 4px;
+}
+
+/* Send message form */
+.send-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    background: var(--surface2);
+    border-top: 1px solid var(--border);
+}
+
+.send-form input {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 12px 20px;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .93rem;
+    outline: none;
+    transition: border-color .2s;
+}
+
+.send-form input:focus  { border-color: var(--accent); }
+.send-form input::placeholder { color: var(--text-muted); }
+
+.send-form button {
+    background: var(--accent);
+    border: none;
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    transition: opacity .2s;
+}
+
+.send-form button:hover { opacity: .85; }
+
+/* =============================================
+   Notifications
+   ============================================= */
+.notif-list { display: flex; flex-direction: column; gap: 8px; }
+
+.notif-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.notif-item .icon { font-size: 1.3rem; margin-top: 2px; }
+.notif-item .body p   { font-size: .9rem; line-height: 1.5; }
+.notif-item .body .when { font-size: .75rem; color: var(--text-muted); margin-top: 4px; }
+
+/* =============================================
+   Profile
+   ============================================= */
+.profile-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px;
+    max-width: 560px;
+}
+
+.profile-top {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 30px;
+}
+
+.profile-avatar {
+    width: 82px; height: 82px;
+    border-radius: 50%;
+    border: 3px solid var(--accent);
+    background: var(--surface2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2rem;
+    font-weight: 700;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.profile-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.profile-top .display-name  { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 700; }
+.profile-top .display-email { color: var(--text-muted); font-size: .88rem; margin-top: 4px; }
+.profile-top .display-since { color: var(--text-muted); font-size: .78rem; margin-top: 3px; }
+
+.section-label {
+    font-family: 'Syne', sans-serif;
+    font-size: .75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+    margin-top: 24px;
+}
+
+/* =============================================
+   Responsive — narrow screens
+   ============================================= */
+@media (max-width: 700px) {
+    .sidebar { width: 60px; padding: 16px 8px; }
+    .logo-text, .nav-item span:last-of-type { display: none; }
+    .main-content { margin-left: 60px; padding: 20px 14px; }
+}
